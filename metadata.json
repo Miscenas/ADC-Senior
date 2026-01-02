@@ -1,0 +1,7 @@
+{
+  "name": "Advsenior ia",
+  "description": "Plataforma avançada para advogados seniores criarem petições profissionais com auxílio de IA, oferecendo fluxos de trabalho otimizados e editor de texto inteligente.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

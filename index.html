@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="transition-colors duration-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advsenior ia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              slate: {
+                950: '#020617'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        /* O WORKSPACE CONTROLA O PADRÃO DE PÁGINAS */
+        .editor-workspace {
+            background-color: #cbd5e1; /* Fundo cinza padrão */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+            
+            /* Padrão A4: 29.7cm de branco + 0.5cm de vão (reduzido de 1.5cm) */
+            background-image: linear-gradient(to bottom, #ffffff 29.7cm, transparent 29.7cm);
+            background-size: 21cm 30.2cm; /* Largura A4 x (Altura A4 + Vão de 0.5cm) */
+            background-repeat: repeat-y;
+            background-position: top center;
+            background-attachment: local;
+            padding: 20px 0; /* Padding reduzido para iniciar a folha mais perto do topo */
+        }
+        
+        .dark .editor-workspace {
+            background-color: #0f172a;
+            /* No dark, o vão entre as folhas é a cor do workspace escuro */
+            background-image: linear-gradient(to bottom, #ffffff 29.7cm, transparent 29.7cm);
+        }
+
+        /* CONTAINER DO PAPEL (TRANSPARENTE PARA MOSTRAR O PADRÃO DO WORKSPACE) */
+        .page-container {
+            width: 21cm;
+            min-height: 29.7cm;
+            height: auto;
+            position: relative;
+            background: transparent !important;
+            /* Bordas laterais sutis para definir o limite do papel */
+            border-left: 1px solid rgba(0,0,0,0.08);
+            border-right: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        .dark .page-container {
+            border-left-color: rgba(255,255,255,0.05);
+            border-right-color: rgba(255,255,255,0.05);
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        /* ESTILO DO TEXTO JURÍDICO */
+        .legal-font, 
+        .legal-font p, 
+        .legal-font span, 
+        .legal-font div, 
+        .legal-font h1, 
+        .legal-font h2, 
+        .legal-font h3, 
+        .legal-font b, 
+        .legal-font i,
+        .legal-font li {
+            font-family: 'Lora', serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #1a1a1a !important; /* Texto sempre preto no papel */
+            text-align: justify;
+        }
+        
+        #printable-area {
+            width: 100%;
+            min-height: 29.7cm;
+            height: auto;
+            outline: none;
+            padding: 2.5cm 2cm 2.5cm 3cm; /* Margens A4 padrão */
+            background-color: transparent !important;
+        }
+
+        .legal-font p {
+            text-indent: 2.5cm;
+            margin-bottom: 0;
+            padding-bottom: 0.8em;
+        }
+
+        .legal-font h1, .legal-font h2, .legal-font h3 {
+            text-indent: 0 !important;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 1.5em;
+            margin-bottom: 1em;
+            text-transform: uppercase;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        
+        @media print {
+            @page { size: A4; margin: 0mm !important; }
+            .no-print { display: none !important; }
+            .editor-workspace { 
+                background: white !important; 
+                padding: 0 !important; 
+                overflow: visible !important;
+                display: block !important;
+            }
+            .page-container { 
+                width: 100% !important; 
+                background: white !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            #printable-area { padding: 2.5cm 2cm 2.5cm 3cm !important; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-200 dark:bg-slate-950 transition-colors duration-300">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
